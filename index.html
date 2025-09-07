@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História de Jorge e Mateus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f3f1;
+            color: #4a4a4a;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Estilos para o modo de alto contraste */
+        body.high-contrast {
+            background-color: #000;
+            color: #fff;
+        }
+        .high-contrast .card {
+            background-color: #222;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        .high-contrast .card:hover {
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+        }
+        .high-contrast .section-title {
+            color: #ffde54;
+            border-bottom-color: #ffde54;
+        }
+        .high-contrast .album-card {
+            background-color: #333;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header {
+            background: linear-gradient(to right, #ff9a8b, #ff6b81);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .header p {
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ff6b81;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #ff6b81;
+            padding-bottom: 0.5rem;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .discografia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+        .album-card {
+            background-color: #444; /* Fundo escuro */
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+            color: #fff; /* Texto em branco garantido */
+        }
+        .album-card:hover {
+            transform: scale(1.05);
+        }
+        .album-card img {
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .album-card h4,
+        .album-card p {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+        }
+        .accessibility-controls button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .accessibility-controls button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container">
+        
+        <!-- Controles de Acessibilidade -->
+        <div class="accessibility-controls flex justify-end items-center space-x-2 my-4">
+            <button id="increase-font" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-3 rounded-full text-sm">A+</button>
+            <button id="decrease-font" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-3 rounded-full text-sm">A-</button>
+            <button id="toggle-contrast" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-3 rounded-full text-sm">Contraste</button>
+        </div>
+
+        <!-- Cabeçalho Principal -->
+        <header class="header">
+            <h1 class="font-bold">Jorge e Mateus: Uma História de Sucesso</h1>
+            <p class="text-white text-lg">A trajetória de uma das maiores duplas sertanejas do Brasil</p>
+        </header>
+
+        <!-- Seção de Biografia -->
+        <section class="card">
+            <h2 class="section-title">Biografia</h2>
+            <div class="flex flex-col md:flex-row items-center md:space-x-8">
+                <img src=https://i.pinimg.com/736x/49/c8/18/49c8188df6a8ea696fbdd4f3d1091075.jpg class="w-2/3 md:w-1/3 rounded-xl mb-4 md:mb-0 shadow-lg">
+                <div class="text-base text-justify">
+                    <p class="mb-4">
+                        A dupla Jorge & Mateus, formada por Jorge Alves Barcelos e Mateus Pedro Liduário de Oliveira, é um dos maiores fenômenos da música sertaneja no Brasil. Ambos nasceram em Itumbiara, Goiás, e se conheceram em 2005. Jorge já cursava o segundo ano de direito e tocava violão e gaita em bares da cidade, enquanto Mateus, que também estudava agronomia, fazia shows em festivais de música.
+                    </p>
+                    <p class="mb-4">
+                        A parceria musical começou de forma despretensiosa, com um show improvisado em uma festa de amigos. A apresentação foi um sucesso imediato, e a partir daquele momento, a dupla decidiu seguir carreira profissional. A união da voz potente de Jorge com a maestria de Mateus no violão e sua voz marcante criou uma sonoridade única que conquistou o público rapidamente.
+                    </p>
+                    <p>
+                        O primeiro CD, "Ao Vivo em Goiânia", lançado em 2007, foi um marco na carreira da dupla e os projetou para o cenário nacional. Desde então, Jorge e Mateus acumulam hits, recordes e prêmios, tornando-se referências no sertanejo universitário e influenciando toda uma geração de artistas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Discografia -->
+        <section class="card">
+            <h2 class="section-title">Discografia</h2>
+            <div class="discografia-grid">
+                <div class="album-card">
+                    <img src=https://akamai.sscdn.co/letras/360x360/albuns/6/1/0/b/91491440700173.jpg
+                    <h4>Ao Vivo em Goiânia</h4>
+                    <p>2007</p>
+                </div>
+                <div class="album-card">
+                    <img src=https://akamai.sscdn.co/letras/360x360/albuns/7/d/3/d/25176.jpg
+                    <h4>O Mundo é Tão Pequeno</h4>
+                    <p>2009</p>
+                </div>
+                <div class="album-card">
+                    <img src=https://akamai.sscdn.co/letras/360x360/albuns/1/6/4/7/9147.jpg
+                    <h4>Aí Já Era</h4>
+                    <p>2010</p>
+                </div>
+                <div class="album-card">
+                    <img src=https://akamai.sscdn.co/letras/360x360/albuns/c/6/1/5/422591425670241.jpg
+                    <h4>Essencial</h4>
+                    <p>2013</p>
+                </div>
+                <div class="album-card">
+                    <img src=https://akamai.sscdn.co/letras/360x360/albuns/a/c/9/e/424271451490890.jpg
+                    <h4>Os Anjos Cantam</h4>
+                    <p>2014</p>
+                </div>
+                <div class="album-card">
+                    <img src=https://akamai.sscdn.co/letras/360x360/albuns/1/6/0/8/482551459346955.jpg
+                    <h4>Como Sempre Feito Nunca</h4>
+                    <p>2016</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Maiores Sucessos -->
+        <section class="card">
+            <h2 class="section-title">Maiores Sucessos</h2>
+            <ul class="list-disc list-inside space-y-2 text-base">
+                <li>"Pode Chorar"</li>
+                <li>"De Tanto Querer"</li>
+                <li>"O Que É Que Tem"</li>
+                <li>"Amo Noite e Dia"</li>
+                <li>"Seu Astral"</li>
+                <li>"Enquanto Houver Razões"</li>
+                <li>"Louca de Saudade"</li>
+                <li>"Tijolão"</li>
+            </ul>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <p>&copy; 2025 História de Jorge e Mateus. Trabalho de Ana, uma fã.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const toggleContrastBtn = document.getElementById('toggle-contrast');
+            const increaseFontBtn = document.getElementById('increase-font');
+            const decreaseFontBtn = document.getElementById('decrease-font');
+
+            const scalableElements = document.querySelectorAll('p, h1, h2, h4, li');
+
+            scalableElements.forEach(element => {
+                const computedSize = window.getComputedStyle(element).fontSize;
+                element.setAttribute('data-base-size', computedSize);
+            });
+
+            const savedContrast = localStorage.getItem('contrastMode');
+            let savedScale = parseFloat(localStorage.getItem('fontScale'));
+
+            if (savedContrast === 'on') {
+                body.classList.add('high-contrast');
+            }
+
+            if (!savedScale) {
+                savedScale = 1.0;
+                localStorage.setItem('fontScale', savedScale);
+            }
+
+            const applyFontSize = (scale) => {
+                scalableElements.forEach(element => {
+                    const baseSize = parseFloat(element.getAttribute('data-base-size'));
+                    const newSize = baseSize * scale;
+                    element.style.fontSize = `${newSize}px`;
+                });
+            };
+
+            applyFontSize(savedScale);
+
+            toggleContrastBtn.addEventListener('click', () => {
+                body.classList.toggle('high-contrast');
+                if (body.classList.contains('high-contrast')) {
+                    localStorage.setItem('contrastMode', 'on');
+                } else {
+                    localStorage.setItem('contrastMode', 'off');
+                }
+            });
+
+            increaseFontBtn.addEventListener('click', () => {
+                let currentScale = parseFloat(localStorage.getItem('fontScale'));
+                if (currentScale < 1.5) {
+                    currentScale += 0.1;
+                    applyFontSize(currentScale);
+                    localStorage.setItem('fontScale', currentScale.toFixed(1));
+                }
+            });
+
+            decreaseFontBtn.addEventListener('click', () => {
+                let currentScale = parseFloat(localStorage.getItem('fontScale'));
+                if (currentScale > 0.7) {
+                    currentScale -= 0.1;
+                    applyFontSize(currentScale);
+                    localStorage.setItem('fontScale', currentScale.toFixed(1));
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
